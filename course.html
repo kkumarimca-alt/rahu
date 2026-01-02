@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to SMW</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f6f6f6;
+        }
+
+        .topbar {
+            background: #1462ff;
+            color: #fff;
+            text-align: center;
+            font-size: 2rem;
+            padding: 10px 0
+        }
+
+        .navbar {
+            background: #000;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 1rem;
+        }
+
+        .navbar .nav-links {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            margin-left: 2rem;
+        }
+
+        .navbar .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 22px;
+            font-size: 1.35rem;
+        }
+
+        .navbar .nav-links a.active,
+        .navbar .nav-links a:hover {
+            background: #1462ff;
+            padding: 8px 20px;
+            border-radius: 10px;
+        }
+
+        .navbar .icons {
+            margin-right: 1.5rem;
+        }
+
+        .navbar .icons span {
+            margin: 0 10px;
+            font-size: 1.2rem;
+        }
+
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            background: #1462ff;
+            color: #fff;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            padding: 7px 22px;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .profile-img {
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            margin-right: 0.7rem;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 60px;
+            background: #1462ff;
+            border-radius: 15px;
+            min-width: 220px;
+            z-index: 1000;
+            box-shadow: 0 2px 12px #0002;
+        }
+
+        .dropdown.visible {
+            display: block;
+        }
+
+        .dropdown h4 {
+            margin: 0;
+            padding: 14px 0 10px 0;
+            border-bottom: 2px solid #fff6;
+            text-align: center;
+            font-size: 1.3rem;
+            color: #fff;
+        }
+
+        .dropdown a,
+        .dropdown button {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 23px;
+            font-size: 1.1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+        }
+
+        .dropdown a:hover,
+        .dropdown button:hover {
+            background: #113fc5;
+        }
+
+        .dropdown .logout-btn {
+            margin: 10px auto 10px 20px;
+            background: #000;
+            color: #fff;
+            border-radius: 10px;
+            padding: 8px 22px;
+            width: calc(100% - 60px);
+        }
+
+        :root {
+            --bg: #f4f5f7;
+            --card: #ffffff;
+            --accent: #0b63ff;
+            --muted: #98a0ab;
+            --shadow: 0 10px 20px rgba(24, 27, 31, 0.06);
+            --soft-shadow: 0 6px 14px rgba(24, 27, 31, 0.06);
+            --radius: 14px;
+            --gap: 20px;
+            font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            color: #111
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        /* App layout */
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #fff;
+            border-right: 1px solid rgba(18, 20, 25, 0.06);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 18px
+        }
+
+        .nav-item {
+            display: block;
+            padding: 12px 14px;
+            border-radius: 28px;
+            color: #222;
+            font-weight: 600;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(11, 99, 255, 0.12), rgba(11, 99, 255, 0.06));
+            color: var(--accent);
+            box-shadow: var(--soft-shadow);
+        }
+
+        /* sidebar bottom */
+        .sidebar-bottom {
+            margin-top: 18px
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px
+        }
+
+        .avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover
+        }
+
+        .name {
+            font-weight: 700
+        }
+
+        .email {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .logout {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, var(--accent), #0a4bc4);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(11, 76, 196, 0.12);
+        }
+
+        /* Main area */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column
+        }
+
+        /* Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 22px 28px;
+        }
+
+        .title {
+            margin: 0;
+            font-size: 20px
+        }
+
+        .subtitle {
+            margin: 6px 0 0;
+            color: var(--muted)
+        }
+
+        /* Search */
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 12px;
+            padding: 10px 14px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: #fff;
+        }
+
+        .search input {
+            border: 0;
+            outline: 0;
+            width: 300px;
+            font-size: 15px
+        }
+
+        /* Content */
+        .content {
+            padding: 28px
+        }
+
+        /* Top stats */
+        .stats {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 22px;
+            flex-wrap: wrap
+        }
+
+        .stat-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--soft-shadow);
+            min-width: 220px;
+            flex: 1;
+        }
+
+        .stat-card .muted {
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 6px
+        }
+
+        .stat-card .big {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 6px 0
+        }
+
+        .stat-card .bold {
+            font-weight: 700;
+            color: #111
+        }
+
+        /* Continue card */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow)
+        }
+
+        .continue-card {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            margin-bottom: 22px;
+            align-items: flex-start;
+        }
+
+        .continue-left .thumb {
+            width: 220px;
+            height: 130px;
+            border-radius: 12px;
+            object-fit: cover;
+            display: block
+        }
+
+        .continue-body {
+            flex: 1
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .badge {
+            background: rgba(11, 99, 255, 0.12);
+            color: var(--accent);
+            padding: 6px 10px;
+            border-radius: 12px;
+            font-weight: 700
+        }
+
+        .time {
+            color: var(--muted)
+        }
+
+        .course-title {
+            margin: 8px 0;
+            font-size: 20px
+        }
+
+        .desc {
+            color: var(--muted);
+            margin-bottom: 14px
+        }
+
+        /* progress row */
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .progress {
+            flex: 1;
+            height: 12px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative
+        }
+
+        .progress.small {
+            height: 10px
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #0a4bc4);
+            border-radius: 10px
+        }
+
+        /* section head with filters */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0 18px
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px
+        }
+
+        .pill {
+            padding: 8px 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            background: #fff;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .pill.active {
+            background: linear-gradient(90deg, var(--accent), #0a4bc4);
+            color: #fff;
+            border: 0;
+            box-shadow: var(--soft-shadow)
+        }
+
+        /* courses grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        /* course card */
+        .course-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .thumb-wrap {
+            position: relative
+        }
+
+        .thumb-wrap img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px 12px 0 0
+        }
+
+        .rating {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-weight: 800;
+            box-shadow: var(--soft-shadow)
+        }
+
+        .card-body {
+            padding: 18px;
+            background: var(--card);
+            border-radius: 0 0 12px 12px
+        }
+
+        .category {
+            color: var(--accent);
+            display: inline-block;
+            margin-bottom: 6px;
+            font-weight: 700
+        }
+
+        .course-name {
+            margin: 0 0 12px;
+            font-size: 18px;
+            font-weight: 800
+        }
+
+        .teacher {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px
+        }
+
+        .t-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover
+        }
+
+        .t-name {
+            font-weight: 700;
+            color: #333
+        }
+
+        /* small progress + meta row */
+        .course-progress {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width: 800px) {
+            .app {
+                flex-direction: column
+            }
+
+            .sidebar {
+                display: none
+            }
+
+            .thumb-wrap img {
+                height: 160px
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr
+            }
+
+            .search input {
+                width: 160px
+            }
+        }
+
+        /* Footer Section */
+        .footer-section {
+            background: #050505;
+            color: #fff;
+            margin-top: 0;
+            border-top-left-radius: 48px;
+            border-top-right-radius: 48px;
+            padding: 48px 0 0 0;
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 48px 0 48px;
+            gap: 46px;
+        }
+
+        .footer-logo-desc {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            min-width: 380px;
+        }
+
+        .footer-logo {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: #fff;
+            object-fit: cover;
+        }
+
+        .footer-site-title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .footer-desc {
+            font-size: 1.18rem;
+            font-weight: 400;
+            margin-top: 9px;
+            color: #e3e3e3;
+        }
+
+        .footer-nav {
+            list-style: none;
+            margin: 0 58px 0 0;
+            padding: 0;
+        }
+
+        .footer-nav-title {
+            font-weight: 700;
+            font-size: 1.22rem;
+            margin-bottom: 13px;
+            color: #fff;
+        }
+
+        .footer-nav li {
+            font-size: 1.10rem;
+            margin-bottom: 10px;
+            color: #e6e6e6;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .footer-social {
+            min-width: 170px;
+            margin-left: 20px;
+        }
+
+        .footer-social span {
+            display: block;
+            margin-bottom: 18px;
+            font-size: 1.13rem;
+            color: #fff;
+        }
+
+        .footer-icons {
+            display: flex;
+            align-items: center;
+            gap: 21px;
+        }
+
+        .footer-icons img {
+            width: 36px;
+            height: 36px;
+            filter: invert(100%);
+            background: transparent;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .footer-icons img:hover {
+            background: #222;
+        }
+
+        .footer-hr {
+            margin-top: 38px;
+            border: none;
+            border-top: 2px dotted #fff;
+            width: 91%;
+        }
+
+        .footer-copy {
+            text-align: center;
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 500;
+            margin: 24px 0 0 0;
+            padding-bottom: 22px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        Comprehensive student management system
+    </div>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Edu Logo" />
+            <span style="color:#1462ff;font-weight:bold;font-size:1.3rem;">Edu manage</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="course.html" class="active">Course</a>
+            <a href="session.html">Sessions</a>
+            <a href="event.html">Events</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </div>
+        <div class="icons">
+            <span>🔔</span>
+            <span>🎧</span>
+        </div>
+        <div class="profile-dropdown">
+            <button class="profile-btn" id="profileMenuBtn">
+                <img src="ravi.png" class="profile-img" alt="User" />
+                Ravi ▼
+            </button>
+            <div class="dropdown" id="profileDropdown">
+                <h4>My Profile</h4>
+                <a href="#" id="accountsLink"> <span style="margin-right:10px;">🖼️</span> Accounts</a>
+                <a href="#" id="profileHomeLink"><span style="margin-right:10px;">🏠</span> Home</a>
+                <a href="#" id="profileDashboardLink"><span style="margin-right:10px;">📋</span> Dashboard</a>
+                <a href="#" id="profileEventsLink"><span style="margin-right:10px;">🗓️</span> Events</a>
+                <a href="#" id="profileFinanceLink"><span style="margin-right:10px;">📊</span> Finance</a>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+    <div class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">Edu Track</div>
+
+            <nav class="nav">
+                <a class="nav-item" href="#">🏠 Dashboard</a>
+                <a class="nav-item active" href="#">🎓 My Courses</a>
+                <a class="nav-item" href="#">🗓 Schedule</a>
+                <a class="nav-item" href="#">✔️ Attendance</a>
+                <a class="nav-item" href="#">📝 Assignments</a>
+                <a class="nav-item" href="#">📈 Finance Details</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <img class="avatar" src="mikejohn.png" alt="profile">
+                    <div>
+                        <div class="name">Mikejohn</div>
+                        <div class="email">Mike@gmail.com</div>
+                    </div>
+                </div>
+
+                <button class="logout">Logout</button>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <h1 class="title">My Learnings</h1>
+                    <p class="subtitle">Here's what's happening with your studies today.</p>
+                </div>
+
+                <label class="search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                        <path d="M21 21l-4.35-4.35" stroke="#222" stroke-width="1.6" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <circle cx="11" cy="11" r="6" stroke="#222" stroke-width="1.6" fill="none" />
+                    </svg>
+                    <input placeholder="Search Information" />
+                </label>
+            </header>
+
+            <section class="content">
+                <!-- top statistic cards -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="muted">In Progress</div>
+                        <div class="big">4</div>
+                        <div class="bold">Courses</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="muted">Completed</div>
+                        <div class="big">12</div>
+                        <div class="bold">Courses</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="muted">Certificates</div>
+                        <div class="big">7</div>
+                        <div class="bold">Earned</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="muted">Hours Spent</div>
+                        <div class="big">142h 30m</div>
+                        <div class="bold">Learning Time</div>
+                    </div>
+                </div>
+
+                <!-- continue learning card -->
+                <div class="continue-card card">
+                    <div class="continue-left">
+                        <img class="thumb" src="ui design.png" alt="video thumbnail">
+                    </div>
+
+                    <div class="continue-body">
+                        <div class="meta">
+                            <span class="badge">UI/UX Design</span>
+                            <span class="time">⏱ 2h 15m left</span>
+                        </div>
+
+                        <h2 class="course-title">Advanced Prototyping in Figma</h2>
+
+                        <p class="desc">Master interactive components, variables, and advanced animation techniques to
+                            build realistic prototypes.</p>
+
+                        <div class="progress-row">
+                            <div class="label">Progress (Module 3/8)</div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width:75%"></div>
+                            </div>
+                            <div class="percent">75%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Courses header with filter pills -->
+                <div class="section-head">
+                    <h2>My Courses</h2>
+                    <div class="filters">
+                        <button class="pill active">All</button>
+                        <button class="pill">Active</button>
+                        <button class="pill">Completed</button>
+                    </div>
+                </div>
+
+                <!-- Courses grid -->
+                <div class="courses-grid">
+                    <!-- course card -->
+                    <article class="course-card card">
+                        <div class="thumb-wrap">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop"
+                                alt="course">
+                            <div class="rating">4.8 ★</div>
+                        </div>
+
+                        <div class="card-body">
+                            <a class="category" href="#">Development</a>
+                            <h3 class="course-name">Full Stack Python Bootcamp</h3>
+
+                            <div class="teacher">
+                                <img class="t-avatar" src="henry.png" alt="">
+                                <div class="t-name">Dr. Angela Yu</div>
+                            </div>
+
+                            <div class="course-progress">
+                                <div class="progress small">
+                                    <div class="progress-bar" style="width:32%"></div>
+                                </div>
+
+                                <div class="progress-meta">
+                                    <div class="left">32% Complete</div>
+                                    <div class="right">45/120 Lessons</div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- duplicate card -->
+                    <article class="course-card card">
+                        <div class="thumb-wrap">
+                            <img src="course2.png" alt="course">
+                            <div class="rating">4.9 ★</div>
+                        </div>
+
+                        <div class="card-body">
+                            <a class="category" href="#">Marketing</a>
+                            <h3 class="course-name">Digital Marketing Masterclass</h3>
+
+                            <div class="teacher">
+                                <img class="t-avatar" src="henry.png" alt="">
+                                <div class="t-name">Dr. Angela Yu</div>
+                            </div>
+
+                            <div class="course-progress">
+                                <div class="progress small">
+                                    <div class="progress-bar" style="width:32%"></div>
+                                </div>
+
+                                <div class="progress-meta">
+                                    <div class="left">32% Complete</div>
+                                    <div class="right">45/120 Lessons</div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- third card -->
+                    <article class="course-card card">
+                        <div class="thumb-wrap">
+                            <img src="course1.png" alt="course">
+                            <div class="rating">4.8 ★</div>
+                        </div>
+
+                        <div class="card-body">
+                            <a class="category" href="#">Development</a>
+                            <h3 class="course-name">Full Stack Python Bootcamp</h3>
+
+                            <div class="teacher">
+                                <img class="t-avatar" src="henry.png" alt="">
+                                <div class="t-name">Dr. Angela Yu</div>
+                            </div>
+
+                            <div class="course-progress">
+                                <div class="progress small">
+                                    <div class="progress-bar" style="width:32%"></div>
+                                </div>
+
+                                <div class="progress-meta">
+                                    <div class="left">32% Complete</div>
+                                    <div class="right">45/120 Lessons</div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div> <!-- end grid -->
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Optional small script to toggle filter active state -->
+    <script>
+        document.querySelectorAll('.filters .pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filters .pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // Add filtering logic here if needed
+            });
+        });
+    </script>
+    <!-- Footer Section -->
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-logo-desc">
+                <img src="logo.png" alt="EduManage Logo" class="footer-logo">
+                <div>
+                    <div class="footer-site-title">EduManage</div>
+                    <div class="footer-desc">Modern student management system for educational institutions.</div>
+                </div>
+            </div>
+            <ul class="footer-nav">
+                <li class="footer-nav-title">Home</li>
+                <li>Dashboard</li>
+                <li>Contact</li>
+                <li>About us</li>
+                <li>Event</li>
+            </ul>
+            <ul class="footer-nav">
+                <li class="footer-nav-title">Support</li>
+                <li>Help Center</li>
+                <li>FAQ</li>
+                <li>Status</li>
+            </ul>
+            <div class="footer-social">
+                <span>Follow Us On :</span>
+                <div class="footer-icons">
+                    <a href="#"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/youtube.svg"
+                            alt="YouTube"></a>
+                    <a href="#"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/google.svg"
+                            alt="Google"></a>
+                    <a href="#"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/facebook.svg"
+                            alt="Facebook"></a>
+                    <a href="#"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/twitter.svg"
+                            alt="Twitter"></a>
+                </div>
+            </div>
+        </div>
+        <hr class="footer-hr">
+        <div class="footer-copy">
+            © 2025 EduManage. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+
+</html>

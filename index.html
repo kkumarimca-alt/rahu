@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Students Management Website</title>
+<style>
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', sans-serif;
+                background: #f6f6f6;
+            }
+
+            .topbar {
+                background: #1462ff;
+                color: #fff;
+                text-align: center;
+                font-size: 2rem;
+                padding: 10px 0
+            }
+
+            .navbar {
+                background: #000;
+                display: flex;
+                align-items: center;
+                padding: 0 2rem;
+                height: 70px;
+            }
+
+            .navbar .logo {
+                display: flex;
+                align-items: center;
+            }
+
+            .navbar .logo img {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                margin-right: 1rem;
+            }
+
+            .navbar .nav-links {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                margin-left: 2rem;
+            }
+
+            .navbar .nav-links a {
+                color: #fff;
+                text-decoration: none;
+                margin: 0 22px;
+                font-size: 1.35rem;
+            }
+
+            .navbar .nav-links a.active,
+            .navbar .nav-links a:hover {
+                background: #1462ff;
+                padding: 8px 20px;
+                border-radius: 10px;
+            }
+
+            .navbar .icons {
+                margin-right: 1.5rem;
+            }
+
+            .navbar .icons span {
+                margin: 0 10px;
+                font-size: 1.2rem;
+            }
+
+            .profile-dropdown {
+                position: relative;
+            }
+
+            .profile-btn {
+                display: flex;
+                align-items: center;
+                background: #1462ff;
+                color: #fff;
+                border: none;
+                outline: none;
+                border-radius: 10px;
+                padding: 7px 22px;
+                font-size: 1.25rem;
+                cursor: pointer;
+            }
+
+            .profile-img {
+                border-radius: 50%;
+                width: 38px;
+                height: 38px;
+                margin-right: 0.7rem;
+            }
+
+            .dropdown {
+                display: none;
+                position: absolute;
+                right: 0;
+                top: 60px;
+                background: #1462ff;
+                border-radius: 15px;
+                min-width: 220px;
+                z-index: 1000;
+                box-shadow: 0 2px 12px #0002;
+            }
+
+            .dropdown.visible {
+                display: block;
+            }
+
+            .dropdown h4 {
+                margin: 0;
+                padding: 14px 0 10px 0;
+                border-bottom: 2px solid #fff6;
+                text-align: center;
+                font-size: 1.3rem;
+                color: #fff;
+            }
+
+            .dropdown a,
+            .dropdown button {
+                display: flex;
+                align-items: center;
+                color: #fff;
+                text-decoration: none;
+                padding: 14px 23px;
+                font-size: 1.1rem;
+                background: none;
+                border: none;
+                cursor: pointer;
+                width: 100%;
+                text-align: left;
+            }
+
+            .dropdown a:hover,
+            .dropdown button:hover {
+                background: #113fc5;
+            }
+
+            .dropdown .logout-btn {
+                margin: 10px auto 10px 20px;
+                background: #000;
+                color: #fff;
+                border-radius: 10px;
+                padding: 8px 22px;
+                width: calc(100% - 60px);
+            }
+
+            /* Content Pages */
+            .page {
+                display: none;
+            }
+
+            .page.visible {
+                display: block;
+            }
+
+            /* Home Sample Styles */
+            .home-banner {
+                text-align: center;
+                padding: 50px 0;
+            }
+
+            .home-title {
+                font-size: 2.5rem;
+                color: #1462ff;
+                margin-bottom: 18px;
+            }
+
+            .home-card {
+                background: #fff;
+                padding: 33px 33px 28px 33px;
+                max-width: 900px;
+                margin: 0 auto;
+                border-radius: 15px;
+                box-shadow: 0 2px 14px #0002;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .home-info {
+                flex: 1;
+                text-align: left;
+            }
+
+            .home-info h2 {
+                margin-bottom: 20px;
+            }
+
+            .home-actions {
+                margin-top: 28px;
+            }
+
+            .blue-btn {
+                background: #1462ff;
+                color: #fff;
+                padding: 12px 24px;
+                border-radius: 11px;
+                font-size: 1.15rem;
+                font-weight: 600;
+                border: none;
+                margin-right: 15px;
+                cursor: pointer;
+            }
+
+            .enquiry-link {
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: #000;
+                text-decoration: none;
+            }
+
+            /* Account Page */
+            .account-container {
+                display: flex;
+                align-items: flex-start;
+                max-width: 1300px;
+                margin: 0 auto;
+                padding: 38px 0;
+            }
+
+            .account-sidebar {
+                flex: 0 0 320px;
+                margin-right: 45px;
+            }
+
+            .account-sidebar button {
+                display: block;
+                width: 100%;
+                font-size: 1.3rem;
+                margin-bottom: 16px;
+                padding: 19px 0;
+                border-radius: 17px;
+                background: #fff;
+                border: 2px solid #ddd;
+                cursor: pointer;
+                transition: background 0.15s;
+            }
+
+            .account-sidebar button.active,
+            .account-sidebar button:hover {
+                background: #1462ff;
+                color: #fff;
+                box-shadow: 4px 4px 7px #0002;
+            }
+
+            .account-info-area {
+                flex: 1;
+            }
+
+            .account-form {
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            .account-fields {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .account-fields input {
+                background: #fff;
+                border-radius: 20px;
+                border: none;
+                box-shadow: 2px 2px 7px #0001;
+                padding: 24px;
+                font-size: 1.25rem;
+                width: 380px;
+            }
+
+            .update-btn {
+                margin-top: 50px;
+                background: #1462ff;
+                color: #fff;
+                padding: 17px 45px;
+                border: none;
+                border-radius: 15px;
+                font-size: 1.3rem;
+                cursor: pointer;
+            }
+
+            .account-header {
+                text-align: center;
+                font-size: 2.5rem;
+                font-weight: bold;
+                margin-bottom: 23px;
+            }
+            body {
+  margin: 0;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: #f6f6f6;
+  color: #171717;
+}
+
+/* Features */
+.features-section {
+  background: #0456fd;
+  padding-bottom: 60px;
+}
+
+.features-header-bg {
+  text-align: center;
+  color: #fff;
+  padding: 32px 0 24px;
+  position: relative;
+}
+
+.features-header-bg h1 {
+  font-size: 2.2rem;
+  margin: 0 0 12px;
+}
+.features-header-bg h2 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.features-grid {
+  max-width: 1400px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: 32px;
+  padding: 34px 32px 32px 32px;
+  min-height: 220px;
+  box-shadow: 1.5px 3px 12px 0 #020a280d;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feature-card.gradient {
+  background: linear-gradient(120deg, #fff, #eab692 90%);
+}
+
+.feature-icon {
+  font-size: 2.2rem;
+  color: #0456fd;
+  margin-bottom: 10px;
+}
+.feature-card.gradient .feature-icon {
+  color: #c96503;
+}
+
+.feature-card h3 {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #181818;
+  margin: 0 0 2px;
+}
+.feature-card p {
+  font-size: 1rem;
+  color: #232323;
+}
+
+/* Dashboard Section */
+.dashboard-section {
+  background: #f6f6f6;
+  padding: 44px 0 38px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dashboard-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: 18px;
+  width: 98%;
+  max-width: 1200px;
+}
+
+.dashboard-card {
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 3px 14px #002a7310;
+  padding: 22px 28px 20px 28px;
+  position: relative;
+  text-align: center;
+  min-width: 230px;
+}
+
+.dashboard-icon {
+  font-size: 2rem;
+  color: #0456fd;
+  margin-bottom: 10px;
+}
+
+.badge.green {
+  background: #34e75c22;
+  color: #14a32b;
+  padding: 3px 13px;
+  border-radius: 10px;
+  font-size: .97rem;
+  position: absolute;
+  top: 22px; right: 24px;
+}
+
+.badge.yellow {
+  background: #ffe78caa;
+  color: #b1960e;
+  padding: 3px 13px;
+  border-radius: 10px;
+  font-size: .97rem;
+  position: absolute;
+  top: 22px; right: 24px;
+}
+
+.dashboard-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 20px 0 0 0;
+}
+.dashboard-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 4px 0;
+}
+.dashboard-status.green {
+  color: #14a32b;
+  font-size: 1.05rem;
+}
+.dashboard-info {
+  color: #9a9a9a;
+  font-size: 0.95rem;
+}
+
+.schedule-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+  width: 98%;
+  max-width: 1400px;
+}
+
+.courses-list {
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.course-box {
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 8px #b1b8f621;
+  padding: 22px 19px 14px 16px;
+  margin-bottom: 6px;
+}
+
+.course-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  margin-right: 16px;
+}
+.course-icon.blue { background: #4071fa; }
+.course-icon.purple { background: #9b59cf; }
+.course-icon.orange { background: #ef7d37; }
+
+.course-title {
+  font-size: 1.13rem;
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.course-meta {
+  color: #707070;
+  font-size: .96rem;
+  margin-bottom: 7px;
+}
+
+.progress-bar {
+  width: 96%;
+  background: #ededed;
+  height: 12px;
+  border-radius: 8px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+.progress {
+  background: #2479fd;
+  height: 12px;
+  border-radius: 8px;
+}
+
+.progress-label {
+  font-size: .95rem;
+  color: #7a7a7a;
+  margin-left: 4px;
+}
+
+.today-schedule {
+  flex: 1;
+  min-width: 230px;
+  background: none;
+  margin: 0 36px;
+}
+.schedule-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.schedule-event {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 9px;
+}
+.green-time { color: #02c717; font-weight: 700; }
+.blue-time { color: #3874f7; font-weight: 700; }
+.gray-time { color: #b1b1b1; }
+.event-title { font-size: 1.05rem; color: #181818; }
+.event-location { color: #6b708f; font-size: .96rem; }
+
+.assignments-due {
+  flex: 1;
+  min-width: 340px;
+  background: #1a6bfd;
+  border-radius: 18px;
+  box-shadow: 0 3px 14px #4674c933;
+  padding: 25px 20px 22px 22px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.assignments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.23rem;
+  font-weight: 700;
+}
+.asgmt-clock {
+  font-size: 1.26rem;
+}
+.assignment {
+  background: #2765e7;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 14px 18px;
+  margin-bottom: 5px;
+}
+.assignment.high { background: #2641e7; }
+.assignment.medium { background: #286beb; }
+
+.assignment-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+}
+.assignment-due {
+  font-size: 0.98rem;
+  color: #eaeaea;
+}
+.assignment-badge.red {
+  background: #ff3333;
+  color: #fff;
+  padding: 7px 18px;
+  border-radius: 11px;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+.assignment-badge.yellow {
+  background: #eafb51;
+  color: #292929;
+  padding: 7px 14px;
+  border-radius: 11px;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+.submit-btn {
+  background: #fff;
+  color: #2164eb;
+  border: none;
+  padding: 11px 38px;
+  border-radius: 10px;
+  font-size: 1.13rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Performance Section */
+.performance-section {
+  margin: 38px 0 0 0;
+}
+
+.performance-chart {
+  background: #fff;
+  padding: 0;
+  border-radius: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-shadow: 0 0.5px 8px #b1b8f621;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.performance-title {
+  text-align: center;
+  margin: -40px 0 0 0;
+  padding-bottom: 36px;
+}
+.performance-title h2 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.performance-title p {
+  font-size: 1.2rem;
+  color: #7a7a7a;
+  font-weight: 400;
+}
+
+.stats-row {
+  margin: 0 auto 28px auto;
+  width: 95%;
+  max-width: 1200px;
+}
+
+.stat-blur-bg {
+  width: 100%;
+  min-height: 180px;
+  background:url(school.jpg) center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 2px;
+  position: relative;
+}
+.stat-blur-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 36, 63, 0.57);
+  border-radius: 2px;
+}
+.stat-label {
+  position: relative;
+  color: #fff;
+  font-size: 2.1rem;
+  font-weight: 600;
+  text-align: center;
+  z-index: 1;
+}
+.stat-label span {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-top: .6em;
+}
+
+/* Testimonials */
+.testimonials-section {
+  background: #f6f6f6;
+  padding: 72px 0 60px 0;
+  text-align: center;
+}
+.testimonials-section h2 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.testimonials-section .subtitle {
+  color: #24242d;
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.testimonials-row {
+  margin: 44px auto 0 auto;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+.testimonial-card {
+  background: #fff;
+  border-radius: 11px;
+  border: 2px solid #1a55ff44;
+  width: 30vw;
+  min-width: 320px;
+  max-width: 400px;
+  padding: 44px 32px 32px 32px;
+  box-shadow: 0 3px 14px #294fed21;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.stars {
+  color: #2268ec;
+  font-size: 1.38rem;
+  margin-bottom: 9px;
+  margin-top: -8px;
+}
+
+/* Use your own images for testimonials as needed */
+.testimonial-image {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #cbc9c0;
+  margin-bottom: 17px;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Placeholder images */
+.img1 {background-image: url(sara.png);}
+.img2 { background-image: url(henry.png);}
+.img3 { background-image: url(james.png);}
+
+blockquote {
+  font-size: 1.13rem;
+  color: #24242d;
+}
+.testimonial-author {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  color: #17181a;
+}
+.testimonial-author span {
+  font-weight: 400;
+  font-size: .95rem;
+  color: #8a91a4;
+}
+
+/* Responsive */
+@media (max-width: 1240px) {
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-row { flex-direction: column; align-items: center; }
+  .testimonial-card { width: 80vw; max-width: 500px; }
+}
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .dashboard-stats, .schedule-section { flex-direction: column; gap: 24px;}
+}
+@media (max-width: 650px) {
+  .features-header-bg h1 { font-size: 1.3rem;}
+  .features-grid, .schedule-section { grid-template-columns: 1fr; }
+  .performance-title h2, .testimonials-section h2 { font-size: 1.3rem; }
+}
+body {
+  background: #f6f6f6;
+  font-family: 'Montserrat', Arial, sans-serif;
+  color: #0a0a0a;
+  margin: 0;
+  padding: 0;
+}
+
+/* CTA Section */
+.cta-section {
+  background: #0456fd;
+  text-align: center;
+  color: #fff;
+  padding: 56px 0 52px 0;
+}
+
+.cta-section h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.cta-section p {
+  font-size: 1.2rem;
+  margin-bottom: 29px;
+}
+
+.cta-btn {
+  background: #fff;
+  color: #0456fd;
+  font-size: 1.36rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 54px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.cta-btn:hover {
+  background: #e5ecfc;
+}
+
+/* FAQ Section */
+.faq-section {
+  margin: 44px auto 75px auto;
+  max-width: 1200px;
+}
+
+.faq-title {
+  text-align: center;
+  font-size: 2.1rem;
+  margin-bottom: 36px;
+  font-weight: 500;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.faq-item {
+  background: #0456fd;
+  color: #fff;
+  border-radius: 24px;
+  padding: 18px 36px 18px 28px;
+  box-shadow: 0 2px 12px #5266ca14;
+  font-size: 1.11rem;
+  max-width: 98vw;
+  position: relative;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.32rem;
+}
+
+.faq-toggle {
+  font-size: 2rem;
+  color: #fff;
+  margin-left: 20px;
+}
+
+.faq-answer {
+  color: #fff;
+  font-size: 1rem;
+  padding: 8px 0 0 0;
+  margin-left: 6px;
+  max-width: 850px;
+}
+
+/* Footer Section */
+.footer-section {
+  background: #050505;
+  color: #fff;
+  margin-top: 0;
+  border-top-left-radius: 48px;
+  border-top-right-radius: 48px;
+  padding: 48px 0 0 0;
+}
+
+.footer-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 48px 0 48px;
+  gap: 46px;
+}
+
+.footer-logo-desc {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 380px;
+}
+.footer-logo {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
+}
+
+.footer-site-title {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.footer-desc {
+  font-size: 1.18rem;
+  font-weight: 400;
+  margin-top: 9px;
+  color: #e3e3e3;
+}
+
+.footer-nav {
+  list-style: none;
+  margin: 0 58px 0 0;
+  padding: 0;
+}
+.footer-nav-title {
+  font-weight: 700;
+  font-size: 1.22rem;
+  margin-bottom: 13px;
+  color: #fff;
+}
+.footer-nav li {
+  font-size: 1.10rem;
+  margin-bottom: 10px;
+  color: #e6e6e6;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.footer-social {
+  min-width: 170px;
+  margin-left: 20px;
+}
+.footer-social span {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 1.13rem;
+  color: #fff;
+}
+.footer-icons {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+}
+.footer-icons img {
+  width: 36px;
+  height: 36px;
+  filter: invert(100%);
+  background: transparent;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.footer-icons img:hover {
+  background: #222;
+}
+
+.footer-hr {
+  margin-top: 38px;
+  border: none;
+  border-top: 2px dotted #fff;
+  width: 91%;
+}
+.footer-copy {
+  text-align: center;
+  font-size: 2rem;
+  color: #fff;
+  font-weight: 500;
+  margin: 24px 0 0 0;
+  padding-bottom: 22px;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .footer-content { flex-direction: column; align-items: flex-start; gap: 32px; padding: 0 22px; }
+  .footer-logo-desc, .footer-social, .footer-nav { min-width: 0; }
+}
+
+@media (max-width: 750px) {
+  .faq-title { font-size: 1.3rem; }
+  .faq-item, .faq-question { font-size: 1rem; }
+  .footer-site-title { font-size: 1.2rem; }
+  .footer-copy { font-size: 1rem; }
+}
+        </style>
+        </head>
+    <body>
+    <div class="topbar">
+        Comprehensive student management system
+        </div>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Edu Logo" />
+            <span style="color:#1462ff;font-weight:bold;font-size:1.3rem;">Edu manage</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" id="homeNav" class="active">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="course.html">Course</a>
+            <a href="session.html">Sessions</a>
+            <a href="event.html">Events</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="about.html">About Us</a>
+        </div>
+        <div class="icons">
+            <span>🔔</span>
+            <span>🎧</span>
+        </div>
+        <div class="profile-dropdown">
+            <button class="profile-btn" id="profileMenuBtn">
+                <img src="ravi.png" class="profile-img" alt="User" />
+                Ravi ▼
+            </button>
+            <div class="dropdown" id="profileDropdown">
+                <h4>My Profile</h4>
+                <a href="#" id="accountsLink"> <span style="margin-right:10px;">🖼️</span> Accounts</a>
+                <a href="#" id="profileHomeLink"><span style="margin-right:10px;">🏠</span> Home</a>
+                <a href="#" id="profileDashboardLink"><span style="margin-right:10px;">📋</span> Dashboard</a>
+                <a href="#" id="profileEventsLink"><span style="margin-right:10px;">🗓️</span> Events</a>
+                <a href="#" id="profileFinanceLink"><span style="margin-right:10px;">📊</span> Finance</a>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pages -->
+    <div id="homePage" class="page visible">
+        <div class="home-banner">
+            <div class="home-title">The #1 Platform for Modern Schools</div>
+            <div class="home-card">
+                <div class="home-info">
+                    <h2>Streamline Your School Management</h2>
+                    <p>
+                        EduFlow provides an all-in-one solution to manage student data, track academic progress, and
+                        enhance communication between teachers, students, and parents.
+                    </p>
+                    <div class="home-actions">
+                        <button class="blue-btn">Go to Dashboard Now</button>
+                        <a href="#" class="enquiry-link">Enquiry <span style="font-size:1.2em;">&#8594;</span></a>
+                    </div>
+                </div>
+                <img src="boy hands image.png" alt="Student Success" style="max-width:350px; border-radius:18px;" />
+            </div>
+        </div>
+    </div>
+    <div id="accountPage" class="page">
+        <div class="account-header">My Account</div>
+        <div class="account-container">
+            <div class="account-sidebar">
+                <button class="active">Personal Information</button>
+                <button>Contact Info</button>
+                <button>Password Manager</button>
+                <button>Logout</button>
+            </div>
+            <div class="account-info-area">
+                <form class="account-form">
+                    <div class="account-fields">
+                        <input type="text" placeholder="First Name">
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                    <div class="account-fields">
+                        <input type="email" placeholder="E-mail">
+                    </div>
+                    <div class="account-fields">
+                        <input type="text" placeholder="Phone">
+                        <input type="text" placeholder="Gender">
+                    </div>
+                    <button class="update-btn" type="submit">Update Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <section id="page-finance" style="display:none;">
+        <h1>Financial Transaction Details</h1>
+        <div class="finance-container">
+            <div class="finance-details">
+                <div class="finance-card">
+                    <div>Total Outstanding</div>
+                    <div class="big-amt">$1,250.00</div>
+                    <div>Total Semester Fee <b>$5,000.00</b></div>
+                    <div>Paid Amount <span class="paid">-$3,750.00</span></div>
+                </div>
+                <!-- Just a placeholder - for a chart you can use canvas or image -->
+                <div class="finance-graph">
+                    <img src="https://dummyimage.com/300x150/007bff/fff&text=Graph+Placeholder" alt="Graph">
+                </div>
+            </div>
+            <h3>Recent Transactions</h3>
+            <table class="finance-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Oct 01, 2024</td>
+                        <td>Tuition Fee - Installment 2</td>
+                        <td><span class="paid">paid</span></td>
+                        <td>$1,250.00</td>
+                    </tr>
+                    <tr>
+                        <td>Sep 15, 2024</td>
+                        <td>Library Fine - Late Return</td>
+                        <td><span class="paid">paid</span></td>
+                        <td>$15.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <div id="accountPage" class="page">
+        <div class="account-header">My Account</div>
+        <div class="account-container">
+            <div class="account-sidebar">
+                <button class="active">Personal Information</button>
+                <button>Contact Info</button>
+                <button>Password Manager</button>
+                <button>Logout</button>
+            </div>
+            <div class="account-info-area">
+                <form class="account-form">
+                    <div class="account-fields">
+                        <input type="text" placeholder="First Name">
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                    <div class="account-fields">
+                        <input type="email" placeholder="E-mail">
+                    </div>
+                    <div class="account-fields">
+                        <input type="text" placeholder="Phone">
+                        <input type="text" placeholder="Gender">
+                    </div>
+                    <button class="update-btn" type="submit">Update Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <section id="page-finance" style="display:none;">
+        <h1>Financial Transaction Details</h1>
+        <div class="finance-container">
+            <div class="finance-details">
+                <div class="finance-card">
+                    <div>Total Outstanding</div>
+                    <div class="big-amt">$1,250.00</div>
+                    <div>Total Semester Fee <b>$5,000.00</b></div>
+                    <div>Paid Amount <span class="paid">-$3,750.00</span></div>
+                </div>
+                <!-- Just a placeholder - for a chart you can use canvas or image -->
+                <div class="finance-graph">
+                    <img src="https://dummyimage.com/300x150/007bff/fff&text=Graph+Placeholder" alt="Graph">
+                </div>
+            </div>
+            <h3>Recent Transactions</h3>
+            <table class="finance-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Oct 01, 2024</td>
+                        <td>Tuition Fee - Installment 2</td>
+                        <td><span class="paid">paid</span></td>
+                        <td>$1,250.00</td>
+                    </tr>
+                    <tr>
+                        <td>Sep 15, 2024</td>
+                        <td>Library Fine - Late Return</td>
+                        <td><span class="paid">paid</span></td>
+                        <td>$15.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+     <div id="accountPage" class="page">
+        <div class="account-header">My Account</div>
+        <div class="account-container">
+            <div class="account-sidebar">
+                <button class="active">Personal Information</button>
+                <button>Contact Info</button>
+                <button>Password Manager</button>
+                <button>Logout</button>
+            </div>
+            <div class="account-info-area">
+                <form class="account-form">
+                    <div class="account-fields">
+                        <input type="text" placeholder="First Name">
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                    <div class="account-fields">
+                        <input type="email" placeholder="E-mail">
+                    </div>
+                    <div class="account-fields">
+                        <input type="text" placeholder="Phone">
+                        <input type="text" placeholder="Gender">
+                    </div>
+                    <button class="update-btn" type="submit">Update Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+   
+     <!-- Powerful Features Section -->
+  <section class="features-section">
+    <div class="features-header-bg">
+      <h1>Powerful Features</h1>
+      <h2>Everything you need to manage your institution effectively</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Student Management</h3>
+        <p>Easily manage student profiles, enrollment, and personal information in one centralized system.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📘</div>
+        <h3>Course Administration</h3>
+        <p>Create and manage courses, assign instructors, and track curriculum progress effortlessly.</p>
+      </div>
+      <div class="feature-card gradient">
+        <div class="feature-icon">📈</div>
+        <h3>Performance Analytics</h3>
+        <p>Track student performance with detailed analytics and comprehensive reporting tools.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🕑</div>
+        <h3>Attendance Tracking</h3>
+        <p>Monitor student attendance with real-time tracking and automated notifications.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Secure & Reliable</h3>
+        <p>Enterprise-grade security ensures your data is always protected and accessible.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>Grade Management</h3>
+        <p>Streamline grading processes with automated calculations and easy grade distribution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Stats and Schedule -->
+  <section class="dashboard-section">
+    <div class="dashboard-stats">
+      <div class="dashboard-card">
+        <div class="dashboard-icon">📘</div>
+        <div class="badge green">+2 new</div>
+        <div class="dashboard-value">6</div>
+        <div class="dashboard-label">Courses in Progress</div>
+        <div class="dashboard-status green">Current</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="dashboard-icon">🕑</div>
+        <div class="dashboard-value">85%</div>
+        <div class="dashboard-label">Attendance Rate</div>
+        <div class="dashboard-status green">Current</div>
+        <div class="dashboard-info">Total</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="dashboard-icon">✅</div>
+        <div class="badge yellow">2 Pending</div>
+        <div class="dashboard-value">12</div>
+        <div class="dashboard-label">Completed Tasks</div>
+        <div class="dashboard-status green">Current</div>
+      </div>
+    </div>
+    <div class="schedule-section">
+      <div class="courses-list">
+        <div class="course-box">
+          <div class="course-icon blue"></div>
+          <div>
+            <div class="course-title">Advanced Algorithms</div>
+            <div class="course-meta">Prof. Sarah Jenkins • Mon, Wed 10:00 AM</div>
+            <div class="progress-bar">
+              <div class="progress" style="width:75%"></div>
+            </div>
+            <div class="progress-label">75%</div>
+          </div>
+        </div>
+        <div class="course-box">
+          <div class="course-icon purple"></div>
+          <div>
+            <div class="course-title">Database Systems</div>
+            <div class="course-meta">Prof. Michael Chen • Tue, Thu 02:00 PM</div>
+            <div class="progress-bar">
+              <div class="progress" style="width:75%"></div>
+            </div>
+            <div class="progress-label">75%</div>
+          </div>
+        </div>
+        <div class="course-box">
+          <div class="course-icon orange"></div>
+          <div>
+            <div class="course-title">User Interface Design</div>
+            <div class="course-meta">Prof. Emily Ross • Fri 09:00 AM</div>
+            <div class="progress-bar">
+              <div class="progress" style="width:75%"></div>
+            </div>
+            <div class="progress-label">75%</div>
+          </div>
+        </div>
+      </div>
+      <div class="today-schedule">
+        <div class="schedule-title">Today's Schedule</div>
+        <div class="schedule-event">
+          <span class="green-time">09:00 AM - 10:30 AM</span>
+          <span class="event-title">UI Design Workshop</span>
+          <span class="event-location">Room 302, Design Wing</span>
+        </div>
+        <div class="schedule-event">
+          <span class="blue-time">09:00 AM - 10:30 AM</span>
+          <span class="event-title">Database Lab</span>
+          <span class="event-location">Computer Lab 4</span>
+        </div>
+        <div class="schedule-event">
+          <span class="gray-time">02:00 PM - 03:30 PM</span>
+          <span class="event-title">Lunch Break</span>
+          <span class="event-location">Cafeteria</span>
+        </div>
+      </div>
+      <div class="assignments-due">
+        <div class="assignments-header">
+          <span>Assignments Due</span>
+          <span class="asgmt-clock">🕑</span>
+        </div>
+        <div class="assignment high">
+          <div>
+            <div class="assignment-title">Algorithm Analysis Report</div>
+            <div class="assignment-due">Due in 2 days</div>
+          </div>
+          <div class="assignment-badge red">High</div>
+        </div>
+        <div class="assignment">
+          <button class="submit-btn">Submit now</button>
+        </div>
+        <div class="assignment medium">
+          <div>
+            <div class="assignment-title">UX Case Study</div>
+            <div class="assignment-due">Due in 2 days</div>
+          </div>
+          <div class="assignment-badge yellow">Medium</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Performance Chart (placeholders) -->
+  <section class="performance-section">
+    <div class="performance-chart">
+      <svg width="900" height="200">
+        <polyline fill="none" stroke="#4f5fff" stroke-width="3"
+          points="50,120 200,100 350,130 500,90 650,110 800,80 900,60"
+        />
+        <!-- Circles for data points -->
+        <circle cx="200" cy="100" r="7" fill="white" stroke="#4f5fff" stroke-width="3"/>
+        <circle cx="500" cy="90" r="7" fill="white" stroke="#4f5fff" stroke-width="3"/>
+        <circle cx="800" cy="80" r="7" fill="white" stroke="#4f5fff" stroke-width="3"/>
+      </svg>
+      <div class="performance-title">
+        <h2>Academic Performance</h2>
+        <p>Your average grades over the last semester</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-blur-bg">
+        <div class="stat-label">10K+<br><span>Active Students</span></div>
+        <div class="stat-label">500+<br><span>Institutions</span></div>
+        <div class="stat-label">98%<br><span>Satisfaction Rate</span></div>
+        <div class="stat-label">24/7<br><span>Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <h2>What Our Users Say</h2>
+    <p class="subtitle">Trusted by educational institutions worldwide</p>
+    <div class="testimonials-row">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-image img1"></div>
+        <blockquote>
+          "EduManage has transformed how we handle student data. It's intuitive, powerful, and saves us countless hours every week."
+        </blockquote>
+        <div class="testimonial-author">
+          <b>Dr. Sarah Johnson</b><br>
+          <span>Dean, Springfield University</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-image img2"></div>
+        <blockquote>
+          "The attendance tracking and grade management features are game-changers. Highly recommend for any educational institution."
+        </blockquote>
+        <div class="testimonial-author">
+          <b>Dr. Matt Henry</b><br>
+          <span>Principal, Riverside Academy</span>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-image img3"></div>
+        <blockquote>
+          "Outstanding support and constant improvements. EduManage grows with our needs and adapts to our workflow perfectly."
+        </blockquote>
+        <div class="testimonial-author">
+          <b>Dr. James Anderson</b><br>
+          <span>Administrator, Central College</span>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- Call to Action -->
+  <section class="cta-section">
+    <h2>Ready to Transform Your Institution?</h2>
+    <p>Join thousands of institutions already using EduManage to streamline their operations.</p>
+    <button class="cta-btn">Get started</button>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <h2 class="faq-title">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Q1. What is EduTrack?</span>
+          <span class="faq-toggle">&#x2714;</span> <!-- check mark for open -->
+        </div>
+        <div class="faq-answer">
+          EduTrack is an all-in-one student management system designed to help schools, colleges, and training centers manage student records, attendance, courses, and communication efficiently.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Q2. Who can use EduTrack?</span>
+          <span class="faq-toggle">&#x2714;</span>
+        </div>
+        <div class="faq-answer">
+          EduTrack is ideal for administrators, teachers, students, and parents. Each user has a customized dashboard for their specific needs.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Q3. Is EduTrack cloud-based?</span>
+          <span class="faq-toggle">&#x2714;</span>
+        </div>
+        <div class="faq-answer">
+           Yes,EduTrack is a fully cloud-based platform, allowing you to access data anytime,anywhere,securely.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer-section">
+    <div class="footer-content">
+      <div class="footer-logo-desc">
+        <img src="logo.png" alt="EduManage Logo" class="footer-logo">
+        <div>
+          <div class="footer-site-title">EduManage</div>
+          <div class="footer-desc">Modern student management system for educational institutions.</div>
+        </div>
+      </div>
+      <ul class="footer-nav">
+        <li class="footer-nav-title">Home</li>
+        <li>Dashboard</li>
+        <li>Contact</li>
+        <li>About us</li>
+        <li>Event</li>
+      </ul>
+      <ul class="footer-nav">
+        <li class="footer-nav-title">Support</li>
+        <li>Help Center</li>
+        <li>FAQ</li>
+        <li>Status</li>
+      </ul>
+      <div class="footer-social">
+        <span>Follow Us On :</span>
+        <div class="footer-icons">
+          <a href="#"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/youtube.svg" alt="YouTube"></a>
+          <a href="#"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/google.svg" alt="Google"></a>
+          <a href="#"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/facebook.svg" alt="Facebook"></a>
+          <a href="#"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/twitter.svg" alt="Twitter"></a>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-hr">
+    <div class="footer-copy">
+      © 2025 EduManage. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+
+</html>
